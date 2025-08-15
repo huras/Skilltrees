@@ -22,7 +22,7 @@ body {
 /* Header */
 .header {
     text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: 30px;
     background: rgba(0, 0, 0, 0.3);
     padding: 30px;
     border-radius: 15px;
@@ -34,12 +34,64 @@ body {
     font-family: 'Orbitron', monospace;
     font-size: 2.5rem;
     font-weight: 900;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
     background: linear-gradient(45deg, #4a90e2, #7b68ee, #00d4ff);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     text-shadow: 0 0 20px rgba(74, 144, 226, 0.5);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #b0b0b0;
+    margin-bottom: 25px;
+    font-weight: 300;
+}
+
+/* Progress Overview */
+.progress-overview {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.progress-item {
+    text-align: center;
+    min-width: 200px;
+}
+
+.progress-label {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #4a90e2;
+}
+
+.progress-bar {
+    width: 200px;
+    height: 8px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 0 auto 8px;
+    border: 1px solid #4a90e2;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4CAF50, #66bb6a);
+    width: 0%;
+    transition: width 0.8s ease;
+    border-radius: 4px;
+}
+
+.progress-text {
+    font-size: 0.9rem;
+    color: #ffffff;
+    font-weight: 600;
 }
 
 .player-info {
@@ -56,6 +108,74 @@ body {
     border: 1px solid #4a90e2;
     font-weight: 600;
     font-size: 1.1rem;
+}
+
+/* Navigation Controls */
+.navigation-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid #4a90e2;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 10px 20px;
+    border: 2px solid #4a90e2;
+    background: rgba(0, 0, 0, 0.3);
+    color: #ffffff;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.filter-btn:hover {
+    background: #4a90e2;
+    transform: translateY(-2px);
+}
+
+.filter-btn.active {
+    background: #4a90e2;
+    box-shadow: 0 0 15px rgba(74, 144, 226, 0.5);
+}
+
+.search-box {
+    flex: 1;
+    max-width: 300px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 12px 20px;
+    border: 2px solid #4a90e2;
+    background: rgba(0, 0, 0, 0.3);
+    color: #ffffff;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.search-box input::placeholder {
+    color: #b0b0b0;
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: #00d4ff;
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
 }
 
 /* Skill Tree Container */
@@ -100,7 +220,7 @@ body {
     font-size: 1.5rem;
     font-weight: 700;
     text-align: center;
-    margin-bottom: 25px;
+    margin-bottom: 15px;
     padding: 15px;
     background: rgba(0, 0, 0, 0.3);
     border-radius: 10px;
@@ -112,6 +232,38 @@ body {
 .tier-3 .tier-title { color: #FF9800; }
 .tier-4 .tier-title { color: #9C27B0; }
 .tier-5 .tier-title { color: #F44336; }
+
+/* Tier Progress */
+.tier-progress {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.tier-progress-text {
+    font-weight: 600;
+    color: #ffffff;
+    min-width: 40px;
+}
+
+.tier-progress-bar {
+    width: 100px;
+    height: 6px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 3px;
+    overflow: hidden;
+    border: 1px solid currentColor;
+}
+
+.tier-progress-fill {
+    height: 100%;
+    background: currentColor;
+    width: 0%;
+    transition: width 0.8s ease;
+    border-radius: 3px;
+}
 
 /* Skills Row */
 .skills-row {
@@ -215,6 +367,34 @@ body {
     padding: 5px 10px;
     border-radius: 5px;
     border: 1px solid #4a90e2;
+    margin-bottom: 10px;
+}
+
+.skill-status {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid;
+}
+
+.skill.unlocked .skill-status {
+    background: rgba(76, 175, 80, 0.2);
+    border-color: #4CAF50;
+    color: #4CAF50;
+}
+
+.skill.available .skill-status {
+    background: rgba(255, 152, 0, 0.2);
+    border-color: #FF9800;
+    color: #FF9800;
+}
+
+.skill.locked .skill-status {
+    background: rgba(244, 67, 54, 0.2);
+    border-color: #F44336;
+    color: #F44336;
 }
 
 /* Controls */
@@ -259,6 +439,11 @@ body {
     color: white;
 }
 
+.btn-help {
+    background: linear-gradient(45deg, #9C27B0, #7B1FA2);
+    color: white;
+}
+
 /* Skill Info Modal */
 .skill-info {
     background: rgba(0, 0, 0, 0.9);
@@ -277,6 +462,49 @@ body {
     text-align: center;
 }
 
+/* Help Panel */
+.help-panel {
+    background: rgba(0, 0, 0, 0.95);
+    border: 2px solid #9C27B0;
+    border-radius: 15px;
+    padding: 30px;
+    margin-top: 20px;
+    box-shadow: 0 0 30px rgba(156, 39, 176, 0.5);
+}
+
+.help-panel h3 {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    color: #9C27B0;
+    text-align: center;
+}
+
+.help-content {
+    display: grid;
+    gap: 25px;
+}
+
+.help-section h4 {
+    color: #ffffff;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.help-section ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.help-section li {
+    background: rgba(156, 39, 176, 0.1);
+    padding: 10px 15px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    border-left: 3px solid #9C27B0;
+    color: #b0b0b0;
+}
+
 .hidden {
     display: none;
 }
@@ -289,6 +517,24 @@ body {
     
     .title {
         font-size: 1.8rem;
+    }
+    
+    .progress-overview {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .navigation-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .filter-buttons {
+        justify-content: center;
+    }
+    
+    .search-box {
+        max-width: none;
     }
     
     .player-info {
@@ -370,4 +616,18 @@ body {
 @keyframes sparkle {
     0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
     50% { transform: scale(1.2) rotate(180deg); opacity: 0.8; }
+}
+
+/* Filtros de skills */
+.skill.filtered-out {
+    display: none;
+}
+
+.skill.highlighted {
+    animation: highlight 1s ease-in-out;
+}
+
+@keyframes highlight {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); box-shadow: 0 0 30px rgba(255, 255, 0, 0.5); }
 }

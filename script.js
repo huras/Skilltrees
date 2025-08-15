@@ -7,6 +7,8 @@ class DatabaseSkillTree {
         this.nextLevelXP = 100;
         this.unlockedSkills = new Set();
         this.availableSkills = new Set();
+        this.currentFilter = 'all';
+        this.searchQuery = '';
         
         this.skillData = {
             'sql-basics': {
@@ -153,6 +155,7 @@ class DatabaseSkillTree {
         this.loadGameState();
         this.updateUI();
         this.updateSkillStates();
+        this.updateProgressBars();
         this.bindEvents();
         this.showWelcomeMessage();
     }
@@ -169,6 +172,83 @@ class DatabaseSkillTree {
         document.getElementById('reset-tree').addEventListener('click', () => this.resetTree());
         document.getElementById('add-xp').addEventListener('click', () => this.addExperience());
         document.getElementById('show-info').addEventListener('click', () => this.showGameInfo());
+        document.getElementById('toggle-help').addEventListener('click', () => this.toggleHelp());
+        
+        // Event listeners para filtros
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => this.setFilter(e.target.dataset.filter));
+        });
+        
+        // Event listener para busca
+        document.getElementById('skill-search').addEventListener('input', (e) => {
+            this.searchQuery = e.target.value.toLowerCase();
+            this.applyFilters();
+        });
+    }
+    
+    setFilter(filter) {
+        this.currentFilter = filter;
+        
+        // Atualizar botões ativos
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.filter === filter);
+        });
+        
+        this.applyFilters();
+    }
+    
+    applyFilters() {
+        document.querySelectorAll('.skill').forEach(skillElement => {
+            const skillId = skillElement.dataset.id;
+            const skill = this.skillData[skillId];
+            let shouldShow = true;
+            
+            // Aplicar filtro
+            if (this.currentFilter === 'unlocked') {
+                shouldShow = this.unlockedSkills.has(skillId);
+            } else if (this.currentFilter === 'available') {
+                shouldShow = this.canUnlockSkill(skillId);
+            } else if (this.currentFilter === 'locked') {
+                shouldShow = !this.unlockedSkills.has(skillId) && !this.canUnlockSkill(skillId);
+            }
+            
+            // Aplicar busca
+            if (shouldShow && this.searchQuery) {
+                const matchesSearch = skill.name.toLowerCase().includes(this.searchQuery) ||
+                                   skill.description.toLowerCase().includes(this.searchQuery);
+                shouldShow = matchesSearch;
+            }
+            
+            // Mostrar/ocultar skill
+            if (shouldShow) {
+                skillElement.classList.remove('filtered-out');
+                if (this.searchQuery) {
+                    skillElement.classList.add('highlighted');
+                } else {
+                    skillElement.classList.remove('highlighted');
+                }
+            } else {
+                skillElement.classList.add('filtered-out');
+                skillElement.classList.remove('highlighted');
+            }
+        });
+        
+        // Atualizar contadores
+        this.updateFilterCounts();
+    }
+    
+    updateFilterCounts() {
+        const totalSkills = Object.keys(this.skillData).length;
+        const unlockedCount = this.unlockedSkills.size;
+        const availableCount = Object.keys(this.skillData).filter(skillId => 
+            this.canUnlockSkill(skillId)
+        ).length;
+        const lockedCount = totalSkills - unlockedCount - availableCount;
+        
+        // Atualizar texto dos botões de filtro
+        document.querySelector('[data-filter="unlocked"]').textContent = `✅ Conhecidas (${unlockedCount})`;
+        document.querySelector('[data-filter="available"]').textContent = `🔓 Disponíveis (${availableCount})`;
+        document.querySelector('[data-filter="locked"]').textContent = `🔒 Bloqueadas (${lockedCount})`;
     }
     
     onSkillClick(e) {
@@ -187,6 +267,37 @@ class DatabaseSkillTree {
     onSkillHover(e) {
         const skillId = e.currentTarget.dataset.id;
         this.showSkillInfo(skillId);
+        this.updateNextObjectives(skillId);
+    }
+    
+    updateNextObjectives(skillId) {
+        const skill = this.skillData[skillId];
+        if (!skill) return;
+        
+        let objectivesText = '';
+        
+        if (this.unlockedSkills.has(skillId)) {
+            objectivesText = `✅ Você já domina ${skill.name}`;
+        } else if (this.canUnlockSkill(skillId)) {
+            objectivesText = `🔓 Pode aprender ${skill.name} agora!`;
+        } else {
+            const missingPrereqs = skill.prerequisites.filter(prereq => 
+                !this.unlockedSkills.has(prereq)
+            );
+            
+            if (missingPrereqs.length > 0) {
+                const prereqNames = missingPrereqs.map(prereq => 
+                    this.skillData[prereq].name
+                );
+                objectivesText = `🔒 Precisa aprender: ${prereqNames.join(', ')}`;
+            } else if (this.skillPoints < skill.cost) {
+                objectivesText = `💎 Precisa de ${skill.cost - this.skillPoints} ponto(s) adicional(is)`;
+            } else {
+                objectivesText = `🎯 ${skill.name} está bloqueada`;
+            }
+        }
+        
+        document.getElementById('next-objectives').textContent = objectivesText;
     }
     
     canUnlockSkill(skillId) {
@@ -221,6 +332,8 @@ class DatabaseSkillTree {
         // Atualizar UI
         this.updateUI();
         this.updateSkillStates();
+        this.updateProgressBars();
+        this.updateFilterCounts();
         
         // Efeito visual
         this.showUnlockEffect(skillId);
@@ -299,12 +412,46 @@ class DatabaseSkillTree {
             
             if (this.unlockedSkills.has(skillId)) {
                 skillElement.classList.add('unlocked');
+                skillElement.querySelector('.skill-status').textContent = '✅ Conhecida';
             } else if (this.canUnlockSkill(skillId)) {
                 skillElement.classList.add('available');
+                skillElement.querySelector('.skill-status').textContent = '🔓 Disponível';
             } else {
                 skillElement.classList.add('locked');
+                skillElement.querySelector('.skill-status').textContent = '🔒 Bloqueada';
             }
         });
+    }
+    
+    updateProgressBars() {
+        // Progresso geral
+        const totalSkills = Object.keys(this.skillData).length;
+        const unlockedCount = this.unlockedSkills.size;
+        const progressPercentage = (unlockedCount / totalSkills) * 100;
+        
+        document.getElementById('knowledge-progress').style.width = `${progressPercentage}%`;
+        document.getElementById('unlocked-count').textContent = unlockedCount;
+        document.getElementById('total-skills').textContent = totalSkills;
+        
+        // Progresso por tier
+        for (let tier = 1; tier <= 5; tier++) {
+            const tierSkills = Object.keys(this.skillData).filter(skillId => 
+                this.skillData[skillId].tier === tier
+            );
+            
+            const unlockedTierSkills = tierSkills.filter(skillId => 
+                this.unlockedSkills.has(skillId)
+            );
+            
+            const tierProgressElement = document.querySelector(`[data-tier="${tier}"]`);
+            const tierProgressText = document.querySelector(`.tier-${tier} .tier-progress-text`);
+            
+            if (tierProgressElement && tierProgressText) {
+                const tierProgressPercentage = (unlockedTierSkills.length / tierSkills.length) * 100;
+                tierProgressElement.style.width = `${tierProgressPercentage}%`;
+                tierProgressText.textContent = `${unlockedTierSkills.length}/${tierSkills.length}`;
+            }
+        }
     }
     
     updateUI() {
@@ -368,7 +515,7 @@ class DatabaseSkillTree {
         
         let status = '';
         if (this.unlockedSkills.has(skillId)) {
-            status = '<span class="status-unlocked">✅ Desbloqueada</span>';
+            status = '<span class="status-unlocked">✅ Conhecida</span>';
         } else if (this.canUnlockSkill(skillId)) {
             status = '<span class="status-available">🔓 Disponível</span>';
         } else {
@@ -444,6 +591,18 @@ class DatabaseSkillTree {
         this.showNotification(`📚 ${skill.name}: ${skill.description}`, 'info');
     }
     
+    toggleHelp() {
+        const helpPanel = document.getElementById('help-panel');
+        helpPanel.classList.toggle('hidden');
+        
+        const button = document.getElementById('toggle-help');
+        if (helpPanel.classList.contains('hidden')) {
+            button.textContent = '❓ Ajuda';
+        } else {
+            button.textContent = '❌ Fechar';
+        }
+    }
+    
     resetTree() {
         if (confirm('Tem certeza que deseja resetar toda a skill tree? Isso não pode ser desfeito!')) {
             this.unlockedSkills.clear();
@@ -455,6 +614,8 @@ class DatabaseSkillTree {
             
             this.updateUI();
             this.updateSkillStates();
+            this.updateProgressBars();
+            this.updateFilterCounts();
             this.saveGameState();
             
             this.showNotification('🔄 Skill tree resetada! Comece sua jornada novamente!', 'reset');
@@ -476,7 +637,7 @@ class DatabaseSkillTree {
 
 🏆 <strong>Objetivo:</strong> Desbloqueie todas as habilidades para se tornar um Guru de Banco de Dados!
 
-💡 <strong>Dica:</strong> Use os pontos de habilidade estrategicamente. Algumas habilidades são pré-requisitos para outras!
+💡 <strong>Dica:</strong> Use os filtros para focar no que você quer ver e a busca para encontrar habilidades específicas!
         `;
         
         this.showNotification(info, 'game-info');
@@ -536,13 +697,13 @@ class DatabaseSkillTree {
             this.showNotification(`
 🎮 <strong>Bem-vindo à Skill Tree de Bancos de Dados!</strong>
 
-📚 <strong>Como jogar:</strong>
-• Clique nas habilidades para desbloqueá-las
-• Use pontos de habilidade estrategicamente
-• Complete tiers para bônus especiais
-• Ganhe XP desbloqueando habilidades
+🔍 <strong>Como navegar:</strong>
+• <strong>Filtros</strong> para focar no que interessa
+• <strong>Busca</strong> para encontrar habilidades específicas
+• <strong>Progresso por tier</strong> para acompanhar seu avanço
+• <strong>Próximos objetivos</strong> sempre visíveis
 
-🚀 <strong>Comece sua jornada para se tornar um Guru de Banco de Dados!</strong>
+🚀 <strong>Comece explorando suas habilidades!</strong>
             `, 'game-info');
         }, 1000);
     }
