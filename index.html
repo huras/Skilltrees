@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Tree - Bancos de Dados | RPG</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">🗃️ SKILL TREE - BANCOS DE DADOS</h1>
+            <p class="subtitle">Navegue e descubra suas habilidades de banco de dados</p>
+            
+            <div class="progress-overview">
+                <div class="progress-item">
+                    <div class="progress-label">📚 Conhecimentos</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="knowledge-progress"></div>
+                    </div>
+                    <div class="progress-text"><span id="unlocked-count">0</span> / <span id="total-skills">15</span></div>
+                </div>
+                
+                <div class="progress-item">
+                    <div class="progress-label">🎯 Próximos Objetivos</div>
+                    <div class="progress-text" id="next-objectives">Clique em uma habilidade para ver o que você pode aprender</div>
+                </div>
+            </div>
+
+            <div class="player-info">
+                <div class="level">Nível: <span id="player-level">1</span></div>
+                <div class="skill-points">Pontos: <span id="skill-points">5</span></div>
+                <div class="experience">XP: <span id="experience">0</span> / <span id="next-level">100</span></div>
+            </div>
+        </header>
+
+        <div class="navigation-controls">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">🌐 Todas</button>
+                <button class="filter-btn" data-filter="unlocked">✅ Conhecidas</button>
+                <button class="filter-btn" data-filter="available">🔓 Disponíveis</button>
+                <button class="filter-btn" data-filter="locked">🔒 Bloqueadas</button>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="skill-search" placeholder="🔍 Buscar habilidade...">
+            </div>
+        </div>
+
+        <div class="skill-tree-container">
+            <div class="skill-tree">
+                <!-- Tier 1: Fundamentos -->
+                <div class="tier tier-1">
+                    <h3 class="tier-title">Tier 1: Fundamentos</h3>
+                    <div class="tier-progress">
+                        <span class="tier-progress-text">0/3</span>
+                        <div class="tier-progress-bar">
+                            <div class="tier-progress-fill" data-tier="1"></div>
+                        </div>
+                    </div>
+                    <div class="skills-row">
+                        <div class="skill" data-id="sql-basics" data-cost="1" data-tier="1">
+                            <div class="skill-icon">📊</div>
+                            <div class="skill-name">SQL Básico</div>
+                            <div class="skill-description">Compreensão fundamental de SELECT, INSERT, UPDATE, DELETE</div>
+                            <div class="skill-cost">Custo: 1 ponto</div>
+                            <div class="skill-status">🔒 Bloqueada</div>
+                        </div>
+                        
+                        <div class="skill" data-id="data-types" data-cost="1" data-tier="1">
+                            <div class="skill-icon">🔢</div>
+                            <div class="skill-name">Tipos de Dados</div>
+                            <div class="skill-description">Conhecimento de INT, VARCHAR, DATE, BOOLEAN, etc.</div>
+                            <div class="skill-cost">Custo: 1 ponto</div>
+                            <div class="skill-status">🔒 Bloqueada</div>
+                        </div>
+                        
+                        <div class="skill" data-id="normalization" data-cost="2" data-tier="1">
+                            <div class="skill-icon">📐</div>
+                            <div class="skill-name">Normalização</div>
+                            <div class="skill-description">1NF, 2NF, 3NF e formas normais</div>
+                            <div class="skill-cost">Custo: 2 pontos</div>
+                            <div class="skill-status">🔒 Bloqueada</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tier 2: Estruturas -->
+                <div class="tier tier-2">
+                    <h3 class="tier-title">Tier 2: Estruturas</h3>
+                    <div class="tier-progress">
+                        <span class="tier-progress-text">0/3</span>
+                        <div class="tier-progress-bar">
+                            <div class="tier-progress-fill" data-tier="2"></div>
+                        </div>
+                    </div>
+                    <div class="skills-row">
+                        <div class="skill" data-id="indexes" data-cost="2" data-tier="2" data-prerequisites="sql-basics">
+                            <div class="skill-icon">🔍</div>
+                            <div class="skill-name">Índices</div>
+                            <div class="skill-description">Criação e otimização de índices para performance</div>
+                            <div class="skill-cost">Custo: 2 pontos</div>
+                            <div class="skill-status">🔒 Bloqueada</div>
+                        </div>
+                        
+                        <div class="skill" data-id="constraints" data-cost="2" data-tier="2" data-prerequisites="data-types">
+                            <div class="skill-icon">🔒</div>
+                            <div class="skill-name">Constraints</div>
+                            <div class="skill-description">PRIMARY KEY, FOREIGN KEY, UNIQUE, CHECK</div>
+                            <div class="skill-cost">Custo: 2 pontos</div>
+                            <div class="skill-status">🔒 Bloqueada</div>
+                        </div>
+                        
+                        <div class="skill" data-id="views" data-cost="3" data-tier="2" data-prerequisites="sql-basics">
+                            <div class="skill-icon">👁️</div>
+                            <div class="skill-name">Views</div>
+                            <div class="skill-description">Criação de views para simplificar consultas</div>
+                            <div class="skill-cost">Custo: 3 pontos</div>
+                            <div class="skill-status">🔒 Bloqueada</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tier 3: Avançado -->
+                <div class="tier tier-3">
+                    <h3 class="tier-title">Tier 3: Avançado</h3>
+                    <div class="tier-progress">
+                        <span class="tier-progress-text">0/3</span>
+                        <div class="tier-progress-bar">
+                            <div class="tier-progress-fill" data-tier="3"></div>
+                        </div>
+                    </div>
+                    <div class="skills-row">
+                        <div class="skill" data-id="stored-procedures" data-cost="3" data-tier="3" data-prerequisites="sql-basics,constraints">
+                            <div class="skill-icon">⚙️</div>
+                            <div class="skill-name">Stored Procedures</div>
+                            <div class="skill-description">Lógica de negócio no banco de dados</div>
+                            <div class="skill-cost">Custo: 3 pontos</div>
+                            <div class="skill-status">🔒 Bloqueada</div>
+                        </div>
+                        
+                        <div class="skill" data-id="triggers" data-cost="4" data-tier="3" data-prerequisites="sql-basics,constraints">
+                            <div class="skill-icon">⚡</div>
+                            <div class="skill-name">Triggers</div>
+                            <div class="skill-description">Automação de ações no banco</div>
+                            <div class="skill-cost">Custo: 4 pontos</div>
+                            <div class="skill-status">🔒 Bloqueada</div>
+                        </div>
+                        
+                        <div class="skill" data-id="transactions" data-cost="3" data-tier="3" data-prerequisites="sql-basics,constraints">
+                            <div class="skill-icon">🔄</div>
+                            <div class="skill-name">Transações</div>
+                            <div class="skill-description">ACID, COMMIT, ROLLBACK</div>
+                            <div class="skill-cost">Custo: 3 pontos</div>
+                            <div class="skill-status">🔒 Bloqueada</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tier 4: Especialização -->
+                <div class="tier tier-4">
+                    <h3 class="tier-title">Tier 4: Especialização</h3>
+                    <div class="tier-progress">
+                        <span class="tier-progress-text">0/3</span>
+                        <div class="tier-progress-bar">
+                            <div class="tier-progress-fill" data-tier="4"></div>
+                        </div>
+                    </div>
+                    <div class="skills-row">
+                        <div class="skill" data-id="performance-tuning" data-cost="5" data-tier="4" data-prerequisites="indexes,stored-procedures">
+                            <div class="skill-icon">🚀</div>
+                            <div class="skill-name">Performance Tuning</div>
+                            <div class="skill-description">Otimização avançada de consultas e estrutura</div>
+                            <div class="skill-cost">Custo: 5 pontos</div>
+                            <div class="skill-status">🔒 Bloqueada</div>
+                        </div>
+                        
+                        <div class="skill" data-id="backup-recovery" data-cost="4" data-tier="4" data-prerequisites="transactions">
+                            <div class="skill-icon">💾</div>
+                            <div class="skill-name">Backup & Recovery</div>
+                            <div class="skill-description">Estratégias de backup e recuperação de dados</div>
+                            <div class="skill-cost">Custo: 4 pontos</div>
+                            <div class="skill-status">🔒 Bloqueada</div>
+                        </div>
+                        
+                        <div class="skill" data-id="replication" data-cost="5" data-tier="4" data-prerequisites="transactions,views">
+                            <div class="skill-icon">🔄</div>
+                            <div class="skill-name">Replicação</div>
+                            <div class="skill-description">Sincronização entre múltiplos bancos</div>
+                            <div class="skill-cost">Custo: 5 pontos</div>
+                            <div class="skill-status">🔒 Bloqueada</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tier 5: Mestre -->
+                <div class="tier tier-5">
+                    <h3 class="tier-title">Tier 5: Mestre</h3>
+                    <div class="tier-progress">
+                        <span class="tier-progress-text">0/3</span>
+                        <div class="tier-progress-bar">
+                            <div class="tier-progress-fill" data-tier="5"></div>
+                        </div>
+                    </div>
+                    <div class="skills-row">
+                        <div class="skill" data-id="database-architect" data-cost="8" data-tier="5" data-prerequisites="performance-tuning,backup-recovery">
+                            <div class="skill-icon">🏗️</div>
+                            <div class="skill-name">Arquiteto de Banco</div>
+                            <div class="skill-description">Design de sistemas de banco complexos</div>
+                            <div class="skill-cost">Custo: 8 pontos</div>
+                            <div class="skill-status">🔒 Bloqueada</div>
+                        </div>
+                        
+                        <div class="skill" data-id="data-warehouse" data-cost="7" data-tier="5" data-prerequisites="performance-tuning,replication">
+                            <div class="skill-icon">🏪</div>
+                            <div class="skill-name">Data Warehouse</div>
+                            <div class="skill-description">Construção de repositórios de dados analíticos</div>
+                            <div class="skill-cost">Custo: 7 pontos</div>
+                            <div class="skill-status">🔒 Bloqueada</div>
+                        </div>
+                        
+                        <div class="skill" data-id="database-guru" data-cost="10" data-tier="5" data-prerequisites="database-architect,data-warehouse">
+                            <div class="skill-icon">👑</div>
+                            <div class="skill-name">Guru de Banco de Dados</div>
+                            <div class="skill-description">Mestre supremo de todos os aspectos de BD</div>
+                            <div class="skill-cost">Custo: 10 pontos</div>
+                            <div class="skill-status">🔒 Bloqueada</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="reset-tree" class="btn btn-danger">🔄 Resetar Árvore</button>
+            <button id="add-xp" class="btn btn-success">➕ Adicionar XP</button>
+            <button id="show-info" class="btn btn-info">ℹ️ Informações</button>
+            <button id="toggle-help" class="btn btn-help">❓ Ajuda</button>
+        </div>
+
+        <div id="skill-info" class="skill-info hidden">
+            <h3>Informações da Skill</h3>
+            <div id="skill-info-content"></div>
+        </div>
+
+        <div id="help-panel" class="help-panel hidden">
+            <h3>🎯 Como Navegar na Skill Tree</h3>
+            <div class="help-content">
+                <div class="help-section">
+                    <h4>🔍 <strong>Explorando suas Habilidades</strong></h4>
+                    <ul>
+                        <li><strong>Verde com ✨</strong>: Você já domina esta habilidade</li>
+                        <li><strong>Verde pulsante</strong>: Pode aprender agora (tem pontos e pré-requisitos)</li>
+                        <li><strong>Vermelho</strong>: Ainda não pode aprender (falta algo)</li>
+                    </ul>
+                </div>
+                
+                <div class="help-section">
+                    <h4>📊 <strong>Progresso por Tier</strong></h4>
+                    <ul>
+                        <li>Cada tier mostra quantas habilidades você já desbloqueou</li>
+                        <li>Complete um tier para ver seu progresso geral</li>
+                        <li>Use os filtros para focar no que interessa</li>
+                    </ul>
+                </div>
+                
+                <div class="help-section">
+                    <h4>🎮 <strong>Dicas de Navegação</strong></h4>
+                    <ul>
+                        <li><strong>Clique</strong> em uma habilidade para ver detalhes</li>
+                        <li><strong>Hover</strong> para informações rápidas</li>
+                        <li><strong>Filtros</strong> para focar no que quer ver</li>
+                        <li><strong>Busca</strong> para encontrar habilidades específicas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
